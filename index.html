@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O'zbekiston tumani ixtisoslashtirilgan maktab-internati</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#0A1628;--primary-light:#132240;--primary-dark:#060E1A;--accent:#C8A84E;--accent-light:#D4BA6A;--white:#FFFFFF;--off-white:#F4F5F7;--gray100:#E8EAF0;--gray200:#D1D5E0;--gray300:#9BA3B5;--gray400:#6B7589;--gray500:#4A5568;--text-primary:#0A1628;--text-secondary:#4A5568;--text-light:#9BA3B5;--border:#E2E5EC;--telegram:#0088CC;--success:#2E7D5B}
+body{font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;background:var(--off-white);color:var(--text-primary);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+header{background:var(--primary);padding:14px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100}
+header .back-btn{color:var(--white);font-size:14px;cursor:pointer;display:flex;align-items:center;gap:4px;background:none;border:none;font-family:inherit}
+header .back-btn svg{width:18px;height:18px}
+header h2{color:var(--white);font-size:16px;font-weight:600}
+.hero{background:linear-gradient(180deg,var(--primary) 0%,var(--primary-light) 50%,var(--primary) 100%);padding:60px 24px 32px}
+.location-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(200,168,78,0.12);padding:6px 12px;border-radius:20px;border:1px solid rgba(200,168,78,0.2);margin-bottom:32px}
+.location-badge span{color:var(--accent-light);font-size:12px;font-weight:500}
+.accent-line{width:40px;height:3px;background:var(--accent);border-radius:2px;margin-bottom:20px}
+.hero-title{font-size:28px;font-weight:700;color:var(--white);line-height:1.28;letter-spacing:-0.5px;margin-bottom:14px}
+.hero-subtitle{font-size:15px;color:var(--gray300);line-height:1.47}
+.hero-btns{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn-primary{background:var(--accent);color:var(--primary-dark);padding:13px 22px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;border:none;font-family:inherit;transition:opacity .2s}
+.btn-primary:hover{opacity:.9}
+.btn-secondary{border:1px solid rgba(255,255,255,0.2);color:var(--white);padding:13px 22px;border-radius:10px;font-size:14px;font-weight:500;cursor:pointer;background:transparent;font-family:inherit;transition:border-color .2s}
+.btn-secondary:hover{border-color:rgba(255,255,255,0.4)}
+.stats-row{display:flex;justify-content:space-between;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:20px 16px;margin-top:36px}
+.stat-item{text-align:center;flex:1}
+.stat-icon{margin-bottom:6px}
+.stat-icon svg{width:18px;height:18px;color:var(--accent)}
+.stat-value{color:var(--white);font-size:22px;font-weight:700;margin-bottom:4px}
+.stat-label{color:var(--gray300);font-size:11px;font-weight:500}
+.nav-section{background:var(--off-white);border-radius:24px 24px 0 0;margin-top:-4px;padding:28px 20px 0}
+.section-title{font-size:13px;font-weight:600;color:var(--gray400);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:16px}
+.nav-card{background:var(--white);display:flex;align-items:center;justify-content:space-between;padding:16px;border-radius:12px;margin-bottom:8px;border:1px solid var(--border);cursor:pointer;transition:box-shadow .2s}
+.nav-card:hover{box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.nav-card-left{display:flex;align-items:center;gap:14px}
+.nav-icon-wrap{width:40px;height:40px;border-radius:10px;background:rgba(200,168,78,0.08);display:flex;align-items:center;justify-content:center}
+.nav-icon-wrap svg{width:20px;height:20px;color:var(--accent)}
+.nav-card-text{font-size:15px;font-weight:500}
+.nav-card svg.chevron{width:18px;height:18px;color:var(--gray300)}
+.telegram-section{margin:20px 20px 0;background:var(--telegram);border-radius:14px;padding:20px}
+.telegram-content{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.telegram-content svg{width:22px;height:22px;color:var(--white);flex-shrink:0}
+.telegram-title{color:var(--white);font-size:16px;font-weight:600;margin-bottom:2px}
+.telegram-desc{color:rgba(255,255,255,0.75);font-size:13px}
+.telegram-btn{background:rgba(255,255,255,0.2);padding:11px;border-radius:10px;text-align:center;cursor:pointer;transition:background .2s}
+.telegram-btn:hover{background:rgba(255,255,255,0.3)}
+.telegram-btn span{color:var(--white);font-weight:600;font-size:14px}
+.footer{padding:32px 20px 20px;text-align:center}
+.footer-line{width:40px;height:2px;background:var(--gray200);border-radius:1px;margin:0 auto 16px}
+.footer-text{font-size:12px;color:var(--gray400);font-weight:500;margin-bottom:4px}
+.footer-sub{font-size:11px;color:var(--text-light)}
+.header-card{background:var(--primary);margin:16px;border-radius:16px;padding:24px}
+.header-card .accent-line{margin-bottom:16px}
+.header-card .page-title{font-size:22px;font-weight:700;color:var(--white);margin-bottom:8px}
+.header-card .page-subtitle{font-size:14px;color:var(--gray300);line-height:1.43}
+.info-block{background:var(--white);border-radius:14px;padding:18px;display:flex;gap:14px;border:1px solid var(--border);margin:0 16px 10px}
+.info-icon-wrap{width:42px;height:42px;border-radius:11px;background:rgba(200,168,78,0.08);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.info-icon-wrap svg{width:20px;height:20px;color:var(--accent)}
+.info-title{font-size:15px;font-weight:600;margin-bottom:6px}
+.info-text{font-size:13px;color:var(--text-secondary);line-height:1.54}
+.quote-card{margin:20px 16px;background:var(--primary-light);border-radius:14px;padding:24px;border-left:3px solid var(--accent)}
+.quote-card p{font-size:15px;font-style:italic;color:var(--gray200);line-height:1.6;text-align:center}
+.intro-card{margin:0 16px 16px;background:var(--white);border-radius:14px;padding:20px;border:1px solid var(--border)}
+.intro-card h3{font-size:16px;font-weight:600;margin-bottom:8px}
+.intro-card p{font-size:13px;color:var(--text-secondary);line-height:1.54}
+.program-card{background:var(--white);border-radius:14px;padding:20px;border:1px solid var(--border);margin:0 16px 10px}
+.program-header{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.program-dot{width:8px;height:8px;border-radius:4px}
+.program-number{font-size:12px;font-weight:600;color:var(--text-light);letter-spacing:0.5px}
+.program-title{font-size:17px;font-weight:600;margin-bottom:8px}
+.program-desc{font-size:13px;color:var(--text-secondary);line-height:1.54}
+.cat-grid{padding:0 16px;display:flex;flex-wrap:wrap;gap:10px}
+.cat-card{background:var(--white);border-radius:14px;padding:16px;width:calc(50% - 5px);border:1px solid var(--border);cursor:pointer;transition:box-shadow .2s}
+.cat-card:hover{box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.cat-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.cat-icon-wrap{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.cat-icon-wrap svg{width:22px;height:22px}
+.cat-top svg.chevron{width:16px;height:16px;color:var(--gray300)}
+.cat-title{font-size:15px;font-weight:600;margin-bottom:8px}
+.cat-badge{display:flex;align-items:baseline;gap:4px}
+.cat-count{font-size:20px;font-weight:700}
+.cat-label{font-size:12px;color:var(--text-light);font-weight:500}
+.cert-list{padding:0 16px}
+.cert-card{background:var(--white);border-radius:14px;display:flex;overflow:hidden;border:1px solid var(--border);margin-bottom:10px;cursor:pointer;transition:box-shadow .2s}
+.cert-card:hover{box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.cert-img{width:90px;height:110px;object-fit:cover;flex-shrink:0}
+.cert-info{padding:14px;display:flex;flex-direction:column;justify-content:center;flex:1}
+.cert-name{font-size:14px;font-weight:600;margin-bottom:4px}
+.cert-subject{font-size:12px;color:var(--text-secondary);margin-bottom:10px}
+.cert-stats{display:flex;align-items:center;gap:8px}
+.grade-badge{padding:3px 8px;border-radius:6px;font-size:12px;font-weight:700;color:var(--white)}
+.cert-score{font-size:12px;font-weight:500;color:var(--text-secondary)}
+.cert-year{font-size:11px;color:var(--text-light)}
+.telegram-cta{margin:24px 16px 0;background:var(--telegram);border-radius:14px;padding:20px;text-align:center}
+.telegram-cta svg{width:20px;height:20px;color:var(--white);margin-bottom:12px}
+.cta-title{color:var(--white);font-size:14px;line-height:1.43;font-weight:500;margin-bottom:16px}
+.cta-btn{background:rgba(255,255,255,0.2);padding:12px 24px;border-radius:10px;cursor:pointer;transition:background .2s}
+.cta-btn:hover{background:rgba(255,255,255,0.3)}
+.cta-btn span{color:var(--white);font-weight:600;font-size:14px}
+.gallery-grid{padding:0 16px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.gallery-item{border-radius:12px;overflow:hidden;position:relative;aspect-ratio:1;cursor:pointer;background:var(--gray100)}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.gallery-item:hover img{transform:scale(1.03)}
+.gallery-overlay{position:absolute;bottom:0;left:0;right:0;padding:8px 10px;background:rgba(10,22,40,0.7)}
+.gallery-overlay span{color:var(--white);font-size:11px;font-weight:500;line-height:1.27}
+.caption-box{margin:20px 16px 0;background:var(--white);border-radius:12px;padding:16px;border:1px solid var(--border);text-align:center}
+.caption-box p{font-size:13px;color:var(--text-secondary);font-style:italic}
+.modal-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.9);z-index:200;justify-content:center;align-items:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal-content{max-width:600px;width:100%;text-align:center;position:relative}
+.modal-close{position:absolute;top:-40px;right:0;width:36px;height:36px;border-radius:18px;background:rgba(255,255,255,0.15);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:10}
+.modal-close svg{width:22px;height:22px;color:var(--white)}
+.modal-img{width:100%;max-height:80vh;object-fit:contain;border-radius:12px}
+.modal-caption{color:var(--white);font-size:14px;font-weight:500;margin-top:14px}
+.modal-detail{color:var(--gray300);font-size:13px;margin-top:4px}
+.pb-40{padding-bottom:40px}
+@media(max-width:400px){.hero-title{font-size:24px}.cat-card{width:100%}.gallery-grid{grid-template-columns:repeat(2,1fr)}.hero-btns{flex-direction:column}}
+@media(min-width:768px){.gallery-grid{grid-template-columns:repeat(3,1fr)}.cat-grid{max-width:600px}.cert-list{max-width:600px}}
+</style>
+</head>
+<body>
+
+<!-- HOME PAGE -->
+<div id="page-home" class="page active">
+<div class="hero">
+  <div class="location-badge">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:12px;height:12px;color:var(--accent)"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+    <span>Farg'ona viloyati, Yaypan shahri</span>
+  </div>
+  <div class="accent-line"></div>
+  <h1 class="hero-title">O'zbekiston tumani<br>ixtisoslashtirilgan<br>maktab-internati</h1>
+  <p class="hero-subtitle">Chuqurlashtirilgan ta'lim, ilmiy yondashuv<br>va mustahkam kelajak</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="showPage('about')">Maktab haqida</button>
+    <button class="btn-secondary" onclick="showPage('achievements')">Bizning yutuqlarimiz</button>
+  </div>
+  <div class="stats-row">
+    <div class="stat-item">
+      <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+      <div class="stat-value">300+</div>
+      <div class="stat-label">Sertifikatlar</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20"/></svg></div>
+      <div class="stat-value">6</div>
+      <div class="stat-label">Fan yo'nalishlari</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <div class="stat-value">B2+</div>
+      <div class="stat-label">CEFR darajasi</div>
+    </div>
+  </div>
+</div>
+<div class="nav-section pb-40">
+  <div class="section-title">Sahifalar</div>
+  <div class="nav-card" onclick="showPage('about')">
+    <div class="nav-card-left">
+      <div class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+      <span class="nav-card-text">Maktab haqida</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+  </div>
+  <div class="nav-card" onclick="showPage('programs')">
+    <div class="nav-card-left">
+      <div class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 4 3 6 3s6-1 6-3v-5"/></svg></div>
+      <span class="nav-card-text">Ta'lim yo'nalishlari</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+  </div>
+  <div class="nav-card" onclick="showPage('achievements')">
+    <div class="nav-card-left">
+      <div class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5C7 4 7 7 7 7"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5C17 4 17 7 17 7"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div>
+      <span class="nav-card-text">Bizning yutuqlarimiz</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+  </div>
+  <div class="nav-card" onclick="showPage('gallery')">
+    <div class="nav-card-left">
+      <div class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></div>
+      <span class="nav-card-text">Foto lavhalar</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+  </div>
+  <div class="telegram-section">
+    <div class="telegram-content">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+      <div>
+        <div class="telegram-title">Telegram kanalimiz</div>
+        <div class="telegram-desc">Yangiliklar va natijalar uchun kuzatib boring</div>
+      </div>
+    </div>
+    <a href="https://t.me/millatimiz_umidlari" target="_blank" class="telegram-btn"><span>Kanalga o'tish</span></a>
+  </div>
+  <div class="footer">
+    <div class="footer-line"></div>
+    <div class="footer-text">Ixtisoslashtirilgan ta'lim muassasalari agentligi</div>
+    <div class="footer-sub">O'zbekiston tumani, Farg'ona viloyati</div>
+  </div>
+</div>
+</div>
+
+<!-- ABOUT PAGE -->
+<div id="page-about" class="page">
+<header>
+  <button class="back-btn" onclick="showPage('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg> Orqaga</button>
+  <h2>Maktab haqida</h2>
+</header>
+<div class="pb-40">
+  <div class="header-card">
+    <div class="accent-line"></div>
+    <div class="page-title">Maktab haqida</div>
+    <div class="page-subtitle">O'zbekiston tumani ixtisoslashtirilgan maktab-internati — Farg'ona viloyati, Yaypan shahri</div>
+  </div>
+  <div class="info-block">
+    <div class="info-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg></div>
+    <div>
+      <div class="info-title">Tashkiliy tuzilma</div>
+      <div class="info-text">Maktab-internat Ixtisoslashtirilgan ta'lim muassasalari agentligi tassarufida faoliyat yuritadi. O'quv jarayoni davlat ta'lim standartlari va chuqurlashtirilgan dasturlar asosida tashkil etilgan.</div>
+    </div>
+  </div>
+  <div class="info-block">
+    <div class="info-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+    <div>
+      <div class="info-title">Chuqurlashtirilgan ta'lim</div>
+      <div class="info-text">Maktabda aniq va tabiiy fanlar bo'yicha chuqurlashtirilgan ta'lim beriladi. O'quvchilar matematika, fizika, kimyo, biologiya va boshqa fanlardan kengaytirilgan dastur asosida bilim olishadi.</div>
+    </div>
+  </div>
+  <div class="info-block">
+    <div class="info-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20"/></svg></div>
+    <div>
+      <div class="info-title">Natijaga yo'naltirilgan tizim</div>
+      <div class="info-text">Ta'lim jarayoni o'quvchilarning akademik natijalariga qaratilgan. Har bir fan bo'yicha muntazam baholash, tahlil va individual yondashuv qo'llaniladi.</div>
+    </div>
+  </div>
+  <div class="info-block">
+    <div class="info-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+    <div>
+      <div class="info-title">Akademik intizom</div>
+      <div class="info-text">Maktabda qat'iy akademik intizom va tartib o'rnatilgan. O'quvchilar o'z vaqtida darsga qatnashish, vazifalarni bajarish va o'z ustida ishlash madaniyatiga rioya qilishadi.</div>
+    </div>
+  </div>
+  <div class="info-block">
+    <div class="info-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+    <div>
+      <div class="info-title">O'quvchiga yo'naltirilgan muhit</div>
+      <div class="info-text">Har bir o'quvchining qobiliyati va qiziqishlari hisobga olinadi. Qo'shimcha mashg'ulotlar, olimpiadalarga tayyorgarlik va individual maslahatlar muntazam ravishda olib boriladi.</div>
+    </div>
+  </div>
+  <div class="quote-card">
+    <p>"Bilim — bu kuch. Intizom — bu yo'l. Natija — bu maqsad."</p>
+  </div>
+</div>
+</div>
+
+<!-- PROGRAMS PAGE -->
+<div id="page-programs" class="page">
+<header>
+  <button class="back-btn" onclick="showPage('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg> Orqaga</button>
+  <h2>Ta'lim yo'nalishlari</h2>
+</header>
+<div class="pb-40">
+  <div class="header-card">
+    <div class="accent-line"></div>
+    <div class="page-title">Ta'lim yo'nalishlari</div>
+    <div class="page-subtitle">Chuqurlashtirilgan fanlar bo'yicha o'quv dasturlari</div>
+  </div>
+  <div class="intro-card">
+    <h3>Bizning yondashuv</h3>
+    <p>Har bir fan bo'yicha o'quvchilarning analitik fikrlash, muammolarni hal qilish va akademik tayyorgarlik ko'nikmalarini rivojlantirishga qaratilgan chuqurlashtirilgan dastur ishlab chiqilgan.</p>
+  </div>
+  <div class="program-card"><div class="program-header"><div class="program-dot" style="background:#2563EB"></div><span class="program-number">01</span></div><div class="program-title">Matematika</div><p class="program-desc">Algebra, geometriya, matematik tahlil va mantiqiy masalalar yechish. Analitik fikrlash va muammolarni hal qilish ko'nikmalarini rivojlantirish.</p></div>
+  <div class="program-card"><div class="program-header"><div class="program-dot" style="background:#7C3AED"></div><span class="program-number">02</span></div><div class="program-title">Fizika</div><p class="program-desc">Mexanika, termodinamika, elektr va magnetizm, optika. Tajriba va nazariyani birlashtirgan chuqur o'rganish.</p></div>
+  <div class="program-card"><div class="program-header"><div class="program-dot" style="background:#059669"></div><span class="program-number">03</span></div><div class="program-title">Kimyo</div><p class="program-desc">Umumiy, anorganik va organik kimyo. Kimyoviy tahlil, laboratoriya ishlari va amaliy tajribalar.</p></div>
+  <div class="program-card"><div class="program-header"><div class="program-dot" style="background:#D97706"></div><span class="program-number">04</span></div><div class="program-title">Biologiya</div><p class="program-desc">Sitologiya, genetika, evolyutsiya va ekologiya. Tirik organizmlarning tuzilishi va hayot jarayonlarini o'rganish.</p></div>
+  <div class="program-card"><div class="program-header"><div class="program-dot" style="background:#DC2626"></div><span class="program-number">05</span></div><div class="program-title">Tarix</div><p class="program-desc">O'zbekiston va jahon tarixi. Qadimgi davrdan zamonaviy davrgacha bo'lgan tarixiy jarayonlarni tahlil qilish.</p></div>
+  <div class="program-card"><div class="program-header"><div class="program-dot" style="background:#0891B2"></div><span class="program-number">06</span></div><div class="program-title">Ona tili va adabiyot</div><p class="program-desc">Tilshunoslik nazariyasi, adabiyot tarixi, o'qish savodxonligi va yozma savodxonlik. Lingvistik va badiiy tahlil.</p></div>
+  <div class="program-card"><div class="program-header"><div class="program-dot" style="background:#4F46E5"></div><span class="program-number">07</span></div><div class="program-title">IT va mantiqiy fikrlash</div><p class="program-desc">Kompyuter savodxonligi, dasturlash asoslari, axborot texnologiyalari va algoritmik fikrlash.</p></div>
+</div>
+</div>
+
+<!-- ACHIEVEMENTS PAGE -->
+<div id="page-achievements" class="page">
+<header>
+  <button class="back-btn" onclick="showPage('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg> Orqaga</button>
+  <h2>Bizning yutuqlarimiz</h2>
+</header>
+<div class="pb-40">
+  <div class="header-card">
+    <div class="accent-line"></div>
+    <div class="page-title">Bizning yutuqlarimiz</div>
+    <div class="page-subtitle">O'quvchilarimizning fanlar va sertifikatlar bo'yicha erishgan natijalari</div>
+  </div>
+  <div class="cat-grid" id="cat-grid"></div>
+</div>
+</div>
+
+<!-- SUBJECT DETAIL PAGE -->
+<div id="page-subject" class="page">
+<header>
+  <button class="back-btn" onclick="showPage('achievements')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg> Orqaga</button>
+  <h2 id="subject-header-title">Yutuqlar</h2>
+</header>
+<div class="pb-40">
+  <div class="header-card">
+    <div class="accent-line"></div>
+    <div class="page-title" id="subject-page-title"></div>
+    <div class="page-subtitle" id="subject-page-subtitle"></div>
+  </div>
+  <div class="cert-list" id="cert-list"></div>
+  <div class="telegram-cta">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+    <div class="cta-title">Yana ko'proq sertifikat va natijalarni ko'rish uchun Telegram kanalimizga tashrif buyuring</div>
+    <a href="https://t.me/millatimiz_umidlari" target="_blank" class="cta-btn"><span>Telegram kanalga o'tish</span></a>
+  </div>
+</div>
+</div>
+
+<!-- GALLERY PAGE -->
+<div id="page-gallery" class="page">
+<header>
+  <button class="back-btn" onclick="showPage('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg> Orqaga</button>
+  <h2>Foto lavhalar</h2>
+</header>
+<div class="pb-40">
+  <div class="header-card">
+    <div class="accent-line"></div>
+    <div class="page-title">Tadbirlardan foto lavhalar</div>
+    <div class="page-subtitle">Tadbirlar, tanlovlar, o'quv jarayoni va jamoaviy faoliyat</div>
+  </div>
+  <div class="gallery-grid" id="gallery-grid"></div>
+  <div class="caption-box"><p>Tadbirlar davomida olingan foto lavhalar</p></div>
+</div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+<div class="modal-content">
+  <button class="modal-close" onclick="closeModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  <img class="modal-img" id="modal-img" src="" alt="">
+  <div class="modal-caption" id="modal-caption"></div>
+  <div class="modal-detail" id="modal-detail"></div>
+</div>
+</div>
+
+<script>
+const R2='https://pub-e001eb4506b145aa938b5d3badbff6a5.r2.dev/attachments/';
+const galleryImages=[
+{url:R2+'fhe4yw8196u52zm6z91sk',caption:"Diplom topshirish marosimi"},
+{url:R2+'i178r7idmvm7di42tvq7j',caption:"Taqdirlash marosimi"},
+{url:R2+'htnb4ug4zjw3623qcd74o',caption:"Faxriy yorliq topshirish"},
+{url:R2+'abw3heyd0uh4l1b8yn6l5',caption:"Sinf ichida dars jarayoni"},
+{url:R2+'4zdnqli1mzhl8n81skbdj',caption:"Jamoaviy safga chiqish"},
+{url:R2+'xrrn2q9gg2srtewbnnerx',caption:"Daraxt ekish tadbiriga qatnashish"},
+{url:R2+'q55x1ui63fvl2zzph5ra2',caption:"Ko'kalamzorlashtirish ishlari"},
+{url:R2+'r0elf67zzhapmj0jvabkx',caption:"Bayramona tadbir"},
+{url:R2+'e9hsl2qu89mj65sdniv06',caption:"IT darsi — kompyuter sinfi"},
+{url:R2+'6goequ3zqvggs0yj7zscy',caption:"Fizika darsi"},
+{url:R2+'ap4fsm3w4jqcxttcrlmqf',caption:"Tarix darsi — Bobur haqida"},
+{url:R2+'ha8litit6gbqgps8cr063',caption:"Jamoaviy ovqatlanish"},
+{url:R2+'we2fzafz3zmrwhn09zm18',caption:"Oshxonada tadbir"},
+{url:R2+'wm3flxv3l4mb9ne9fujvi',caption:"Maktab-internat hayoti"}
+];
+
+const categories=[
+{slug:'math',title:'Matematika',titleUz:'Matematika fanidan yutuqlar',count:21,color:'#2563EB',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 7h.01"/><path d="M17 7h.01"/><path d="M7 17h.01"/><path d="M17 17h.01"/></svg>'},
+{slug:'cefr',title:'Ingliz tili (CEFR)',titleUz:'Ingliz tili — CEFR sertifikatlari',count:7,color:'#0891B2',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>'},
+{slug:'chemistry',title:'Kimyo',titleUz:'Kimyo fanidan yutuqlar',count:8,color:'#059669',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16.5h10"/></svg>'},
+{slug:'biology',title:'Biologiya',titleUz:'Biologiya fanidan yutuqlar',count:7,color:'#D97706',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 18.5a3.5 3.5 0 1 0 7 0c0-1.57.92-2.52 2.04-3.46"/><path d="M6 8.5c0 1.57-.92 2.52-2.04 3.46"/><circle cx="12" cy="11" r="3"/></svg>'},
+{slug:'history',title:'Tarix',titleUz:'Tarix fanidan yutuqlar',count:9,color:'#DC2626',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/></svg>'},
+{slug:'boshqa-fanlar',title:'Boshqa fanlar',titleUz:"Boshqa fanlar bo'yicha yutuqlar",count:3,color:'#6366F1',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>'}
+];
+
+const certs={
+math:[
+{name:'ABDURAXMONOV SHERMUHAMMAD',subject:'Matematika',score:'70.52',pct:'100 %',grade:'A+',year:'2025',img:R2+'cr1jafv9y7b617xavr4g1'},
+{name:'SOBIROV AVAZBEK',subject:'Matematika',score:'73.83',pct:'100 %',grade:'A+',year:'2024',img:R2+'7do9m9no8v1l86xdwfszr'},
+{name:'BAHODIROV NASIMJON',subject:'Matematika',score:'60.35',pct:'92.85 %',grade:'B+',year:'2025',img:R2+'8yl2w2fqfzf4bnii81e9e'},
+{name:'MUXTORALIYEV MIRJAHON',subject:'Matematika',score:'60.24',pct:'92.68 %',grade:'B+',year:'2025',img:R2+'bhckwhtdur1xv4wu173hy'},
+{name:'ANVAROV SHERMUHAMMAD',subject:'Matematika',score:'60.81',pct:'93.55 %',grade:'B+',year:'2025',img:R2+'sowkyhly0zge3cph2lnv6'},
+{name:'HOMIDOV MUHAMMADRIZO',subject:'Matematika',score:'60.65',pct:'93.31 %',grade:'B+',year:'2025',img:R2+'anvi3f0d67plyh38yfvhb'},
+{name:'ABDUMUXTOROVA LAZIZAXON',subject:'Matematika',score:'60.87',pct:'93.65 %',grade:'B+',year:'2025',img:R2+'h22cmehg5pnyf7qci0ri6'},
+{name:'MANSUROVA SAODATXON',subject:'Matematika',score:'55.65',pct:'85.62 %',grade:'B',year:'2025',img:R2+'suz7a9j016wmtn0l3ijsh'},
+{name:'VALIYEV JAVOHIRBEK',subject:'Matematika',score:'56.2',pct:'86.46 %',grade:'B',year:'2025',img:R2+'qfk8o17kjkuy26bpegsm3'},
+{name:"O'RMONOV SULTONBEK",subject:'Matematika',score:'54.2',pct:'83.38 %',grade:'C+',year:'2025',img:R2+'on4bu0nm7cnynioc85h5c'},
+{name:"A'ZAMOV MUHAMMADYUSUF",subject:'Matematika',score:'52.93',pct:'81.43 %',grade:'C+',year:'2025',img:R2+'7lujxgtiyql1nfpfdibzf'},
+{name:"ABDURAHIMOV ULUG'BEK",subject:'Matematika',score:'52.23',pct:'80.35 %',grade:'C+',year:'2025',img:R2+'k5dbzfxj949xalga9gqrd'},
+{name:"O'RINOV KAMOLBEK",subject:'Matematika',score:'52.03',pct:'80.05 %',grade:'C+',year:'2025',img:R2+'fu76fh9k8tby5o1xhpktp'},
+{name:'ANVARJONOVA ROBIYAXON',subject:'Matematika',score:'52.03',pct:'80.05 %',grade:'C+',year:'2025',img:R2+'1ziexdp6xbytjdwqsacxm'},
+{name:'AKRAMOVA MADINAXON',subject:'Matematika',score:'51.82',pct:'79.72 %',grade:'C+',year:'2025',img:R2+'57q0dadh089ofq3hcvbwv'},
+{name:'SHUHRATJONOV ASADBEK',subject:'Matematika',score:'51.49',pct:'79.22 %',grade:'C+',year:'2025',img:R2+'pccnftwgt85c20ggpcqr3'},
+{name:'VALIYEV DIYORBEK',subject:'Matematika',score:'51.38',pct:'79.05 %',grade:'C+',year:'2025',img:R2+'ki9fmhdnilrfs30un168h'},
+{name:'MAJIDOV BEHRUZ',subject:'Matematika',score:'50.78',pct:'78.12 %',grade:'C+',year:'2025',img:R2+'f9rxd60rp2b4j5keu3ik9'},
+{name:'IBROXIMOVA MUBINABONU',subject:'Matematika',score:'50.78',pct:'78.12 %',grade:'C+',year:'2025',img:R2+'jbpgw0g7fsl8bbrbfxu2i'},
+{name:'ABDULLAYEV MUXAMMADRIZO',subject:'Matematika',score:'50.54',pct:'77.75 %',grade:'C+',year:'2025',img:R2+'dgl23j91g6bkgxy31m1rc'},
+{name:'ABDUMALIKOV HUMOYUNMIRZO',subject:'Matematika',score:'46.81',pct:'72.02 %',grade:'C',year:'2025',img:R2+'pagttu178lhisiau7cuqp'}
+],
+cefr:[
+{name:"O'RMONOV SULTONBEK",subject:'CEFR - Ingliz tili',score:'56',pct:'B2',grade:'B2',year:'2025',img:R2+'6oxuwq9ycl983hatox2wg'},
+{name:'ABDURASULOV ABRORJON',subject:'CEFR - Ingliz tili',score:'55',pct:'B2',grade:'B2',year:'2025',img:R2+'lsgw9s8qdhr9al8bduipn'},
+{name:'BAHROMOV MUZAFFARJON',subject:'CEFR - Ingliz tili',score:'55',pct:'B2',grade:'B2',year:'2025',img:R2+'bpq05xa1uqrrz0hhx78lh'},
+{name:'AVAZOV BEHZOLDBEK',subject:'CEFR - Ingliz tili',score:'55',pct:'B2',grade:'B2',year:'2025',img:R2+'6xii3q1f7xfq82y7me1f2'},
+{name:'VALIYEV DIYORBEK',subject:'CEFR - Ingliz tili',score:'54',pct:'B2',grade:'B2',year:'2026',img:R2+'b0uyqrzymet6aw6w9w4da'},
+{name:'ABDUBANNOYEV AKOBIR',subject:'CEFR - Ingliz tili',score:'53',pct:'B2',grade:'B2',year:'2025',img:R2+'xjw28icwmgfzzjqhtwz3t'},
+{name:'ABDUSAMADOV ABDULHAFIZ',subject:'CEFR - Ingliz tili',score:'52',pct:'B2',grade:'B2',year:'2025',img:R2+'s3e8xvkyjad3qdo4zmo5i'}
+],
+chemistry:[
+{name:'HUSANOV ELYORBEK',subject:'Kimyo',score:'70.17',pct:'100 %',grade:'A+',year:'2026',img:R2+'w1y23cls8841gz3kvzd0x'},
+{name:'SADRIDDINOV ASILBEK',subject:'Kimyo',score:'63.41',pct:'97.55 %',grade:'B+',year:'2025',img:R2+'eofvzgxqqncnw2xabn8bo'},
+{name:'MAHMUDOVA SHAHRIZODA',subject:'Kimyo',score:'58.23',pct:'89.58 %',grade:'B',year:'2026',img:R2+'23ytp5z8qbm8mz5k4hdxt'},
+{name:'RAHMATOVA AZIMAXON',subject:'Kimyo',score:'56.06',pct:'86.25 %',grade:'B',year:'2026',img:R2+'y2qxgsx29wxoa5b7812sp'},
+{name:'BAXTIYOROVA MUAZZAMXON',subject:'Kimyo',score:'54.08',pct:'83.2 %',grade:'C+',year:'2026',img:R2+'j09f863z716f7zr3ami62'},
+{name:'MUHAMMADJONOVA MOHINABONU',subject:'Kimyo',score:'49.51',pct:'76.17 %',grade:'C',year:'2026',img:R2+'3g1aiclyns553op9cht6z'},
+{name:'MASHRABJONOVA SAYIDA',subject:'Kimyo',score:'49.32',pct:'75.88 %',grade:'C',year:'2026',img:R2+'bzpbryau8jpx54y8zxkt1'},
+{name:'RAHIMOVA DILSHODAXON',subject:'Kimyo',score:'48.72',pct:'74.95 %',grade:'C',year:'2026',img:R2+'dhdwet5u3qubas0a3r7f1'}
+],
+biology:[
+{name:"YO'LDASHALIYEVA SABINABONU",subject:'Biologiya',score:'72.58',pct:'100 %',grade:'A+',year:'2025',img:R2+'ic1vm66lb0jonbj81v4ts'},
+{name:"G'AYRATOVA SHUKRONAXON",subject:'Biologiya',score:'70.46',pct:'100 %',grade:'A+',year:'2025',img:R2+'xje8okw3flajw9b5dcy9v'},
+{name:'HUSANOV ELYORBEK',subject:'Biologiya',score:'67.74',pct:'100 %',grade:'A',year:'2025',img:R2+'0bra2j93apfvmjkyaq6m5'},
+{name:'RAHMATOV BEKZODBEK',subject:'Biologiya',score:'67.11',pct:'100 %',grade:'A',year:'2025',img:R2+'jhlimspsaxhchezltpx74'},
+{name:'QODIRALIYEVA NAFISAXON',subject:'Biologiya',score:'65.47',pct:'100 %',grade:'A',year:'2025',img:R2+'e8msc8us7k22a5f4a3e9h'},
+{name:'HUSANOVA ZULFIZAR',subject:'Biologiya',score:'62.54',pct:'96.22 %',grade:'B+',year:'2025',img:R2+'tk1sqmqxejjhoxv8i5lpj'},
+{name:'MURODOV ABDULLOH',subject:'Biologiya',score:'61.42',pct:'94.49 %',grade:'B+',year:'2025',img:R2+'10eql99op7dfujwetxdxb'}
+],
+history:[
+{name:"XO'JAYEV ISLOMXON",subject:'Tarix',score:'68.07',pct:'100 %',grade:'A',year:'2025',img:R2+'eg9t2bi5y80r3r3437iut'},
+{name:"YO'LDASHALIYEVA SABINABONU",subject:'Tarix',score:'65.06',pct:'100 %',grade:'A',year:'2025',img:R2+'mludj6d5fzhlufuuyloke'},
+{name:'SHUHRATJONOV ASADBEK',subject:'Tarix',score:'61.44',pct:'94.52 %',grade:'B+',year:'2025',img:R2+'mqp3p06ekfcgceaosvou1'},
+{name:'SULTONOVA KAMOLAXON',subject:'Tarix',score:'56.95',pct:'87.62 %',grade:'B',year:'2025',img:R2+'8m0wls6zbkxla92aimxxd'},
+{name:'HUSANBOYEVA FERUZAXON',subject:'Tarix',score:'56.9',pct:'87.54 %',grade:'B',year:'2025',img:R2+'gzu7ig61jihp2gaqipwi6'},
+{name:'HUSANOVA SHAHZODAXON',subject:'Tarix',score:'56.76',pct:'87.32 %',grade:'B',year:'2025',img:R2+'x95wm8vz3hnpigggax3vk'},
+{name:'SOLIJONOV MUHAMMADBOBUR',subject:'Tarix',score:'56.38',pct:'86.74 %',grade:'B',year:'2025',img:R2+'je0leo7deybyuu8kw93g4'},
+{name:'TURSUNALIYEVA DILNOZA',subject:'Tarix',score:'52.67',pct:'81.03 %',grade:'C+',year:'2025',img:R2+'tuj8y1x99fab9le8tftx1'},
+{name:'IBROXIMOVA MUBINABONU',subject:'Tarix',score:'49',pct:'75.38 %',grade:'C',year:'2025',img:R2+'fg8l8u2zxb0du6dvkku9f'}
+],
+'boshqa-fanlar':[
+{name:'UMURZOQOVA MOHINISO',subject:'Fizika',score:'58.78',pct:'90.43 %',grade:'B',year:'2025',img:R2+'8r9134mlpdmkesq44dz44'},
+{name:'QOSIMOVA MUQADDASXON',subject:"O'zbek tili va adabiyot",score:'75.27',pct:'100 %',grade:'A+',year:'2025',img:R2+'vr5so4lckgz6e3s88vytj'},
+{name:'SOBIROV AVAZBEK',subject:'SAT',score:'1130',pct:'Math: 800',grade:'1130',year:'2025',img:R2+'y81o16hoqlx5ujg98vpzj'}
+]
+};
+
+function gradeColor(g){
+if(g.includes('A+'))return'#059669';
+if(g.includes('A'))return'#10B981';
+if(g.includes('B+'))return'#2563EB';
+if(g.includes('B2'))return'#0891B2';
+if(g.includes('B'))return'#3B82F6';
+if(g.includes('C+'))return'#F59E0B';
+if(g.includes('C'))return'#FBBF24';
+if(g==='1130')return'#B45309';
+return'#9BA3B5';
+}
+function gradeTextColor(g){
+if(g.includes('C+'))return'#78350F';
+if(g.includes('C')&&!g.includes('CEFR'))return'#78350F';
+if(g==='1130')return'#FFFFFF';
+return'#FFFFFF';
+}
+
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById('page-'+id).classList.add('active');
+window.scrollTo(0,0);
+}
+
+function showSubject(slug){
+const cat=categories.find(c=>c.slug===slug);
+const list=certs[slug]||[];
+document.getElementById('subject-header-title').textContent=cat?cat.title:'Yutuqlar';
+document.getElementById('subject-page-title').textContent=cat?cat.titleUz:'Yutuqlar';
+document.getElementById('subject-page-subtitle').textContent='Jami '+list.length+' ta sertifikat';
+let h='';
+list.forEach(c=>{
+const bg=gradeColor(c.grade);
+const tc=gradeTextColor(c.grade);
+h+=`<div class="cert-card" onclick="openModal('${c.img}','${c.name.replace(/'/g,"\\'")}','${c.subject} — ${c.grade} (${c.pct})')">
+<img class="cert-img" src="${c.img}" alt="${c.name}" loading="lazy">
+<div class="cert-info">
+<div class="cert-name">${c.name}</div>
+<div class="cert-subject">${c.subject}</div>
+<div class="cert-stats">
+<span class="grade-badge" style="background:${bg};color:${tc}">${c.grade}</span>
+<span class="cert-score">${c.pct}</span>
+${c.year?`<span class="cert-year">${c.year}</span>`:''}
+</div>
+</div>
+</div>`;
+});
+document.getElementById('cert-list').innerHTML=h;
+showPage('subject');
+}
+
+function openModal(src,caption,detail){
+document.getElementById('modal-img').src=src;
+document.getElementById('modal-caption').textContent=caption||'';
+document.getElementById('modal-detail').textContent=detail||'';
+document.getElementById('modal').classList.add('open');
+}
+function closeModal(){
+document.getElementById('modal').classList.remove('open');
+}
+document.getElementById('modal').addEventListener('click',function(e){
+if(e.target===this)closeModal();
+});
+
+// Render categories
+(function(){
+const grid=document.getElementById('cat-grid');
+let h='';
+categories.forEach(c=>{
+h+=`<div class="cat-card" onclick="showSubject('${c.slug}')">
+<div class="cat-top">
+<div class="cat-icon-wrap" style="background:${c.color}12">${c.icon.replace(/stroke="currentColor"/g,`stroke="${c.color}"`)}</div>
+<svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+</div>
+<div class="cat-title">${c.title}</div>
+<div class="cat-badge">
+<span class="cat-count" style="color:${c.color}">${c.count}</span>
+<span class="cat-label">sertifikat</span>
+</div>
+</div>`;
+});
+grid.innerHTML=h;
+})();
+
+// Render gallery
+(function(){
+const grid=document.getElementById('gallery-grid');
+let h='';
+galleryImages.forEach((img,i)=>{
+h+=`<div class="gallery-item" onclick="openModal('${img.url}','${img.caption.replace(/'/g,"\\'")}','')">
+<img src="${img.url}" alt="${img.caption}" loading="lazy">
+<div class="gallery-overlay"><span>${img.caption}</span></div>
+</div>`;
+});
+grid.innerHTML=h;
+})();
+</script>
+</body>
+</html>
